@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maku Hanga - Design Preview & Infrastruktur</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { 
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f8fafc; 
+      color: #1a1a2e;
+      line-height: 1.6;
+      padding: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    header {
+      background: linear-gradient(135deg, #0a2463 0%, #071A47 100%);
+      color: white;
+      padding: 3rem 2rem;
+      border-radius: 20px;
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+    
+    h1 { font-size: 2.5rem; margin-bottom: 1rem; }
+    h2 { color: #0a2463; margin: 2rem 0 1rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.5rem; }
+    h3 { color: #2D3748; margin: 1.5rem 0 0.5rem; }
+    
+    .grid { 
+      display: grid; 
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+      gap: 2rem; 
+      margin: 2rem 0; 
+    }
+    
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      border: 1px solid #e2e8f0;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+    }
+    
+    .color-palette {
+      display: flex;
+      gap: 1rem;
+      margin: 1rem 0;
+      flex-wrap: wrap;
+    }
+    
+    .color {
+      width: 80px;
+      height: 80px;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+      font-size: 0.8rem;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+    }
+    
+    .blue-primary { background: #0a2463; }
+    .blue-dark { background: #071A47; }
+    .blue-light { background: #0D2F7A; }
+    .orange-primary { background: #ff7b00; }
+    .orange-dark { background: #cc6200; }
+    
+    .component-demo {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin: 1rem 0;
+      background: #f8fafc;
+    }
+    
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      border-radius: 50px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin: 0.5rem;
+    }
+    
+    .btn-primary { background: #0a2463; color: white; }
+    .btn-primary:hover { background: #071A47; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(10,36,99,0.3); }
+    
+    .btn-secondary { background: #ff7b00; color: white; }
+    .btn-secondary:hover { background: #cc6200; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(255,123,0,0.3); }
+    
+    .btn-outline { background: transparent; color: #0a2463; border-color: #0a2463; }
+    .btn-outline:hover { background: #0a2463; color: white; }
+    
+    .service-card {
+      background: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+      border: 1px solid #e2e8f0;
+      text-align: center;
+    }
+    
+    .service-icon {
+      width: 60px;
+      height: 60px;
+      background: #E8ECF5;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      font-size: 1.5rem;
+      color: #0a2463;
+    }
+    
+    .infrastructure-list {
+      list-style: none;
+    }
+    
+    .infrastructure-list li {
+      padding: 0.75rem 0;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    
+    .infrastructure-list li:before {
+      content: "✓";
+      color: #10B981;
+      font-weight: bold;
+    }
+    
+    .code-block {
+      background: #1a1a2e;
+      color: #e2e8f0;
+      padding: 1rem;
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 0.9rem;
+      overflow-x: auto;
+      margin: 1rem 0;
+    }
+    
+    .screenshot-placeholder {
+      background: linear-gradient(135deg, #E8ECF5 0%, #D1D9EC 100%);
+      border: 2px dashed #A0AEC0;
+      border-radius: 8px;
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #4A5568;
+      font-style: italic;
+      margin: 1rem 0;
+    }
+    
+    @media (max-width: 768px) {
+      .grid { grid-template-columns: 1fr; }
+      h1 { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Maku Hanga Website Relaunch</h1>
+    <p>Professionelle Infrastruktur & Design-System für Ihre Full-Service Agentur</p>
+  </header>
+  
+  <section>
+    <h2>🎨 Design System</h2>
+    
+    <div class="grid">
+      <div class="card">
+        <h3>Farbpalette</h3>
+        <div class="color-palette">
+          <div class="color blue-primary">#0a2463<br>Primary Blue</div>
+          <div class="color blue-dark">#071A47<br>Blue Dark</div>
+          <div class="color blue-light">#0D2F7A<br>Blue Light</div>
+          <div class="color orange-primary">#ff7b00<br>Primary Orange</div>
+          <div class="color orange-dark">#cc6200<br>Orange Dark</div>
+        </div>
+        <p>Professionelles Blau für Vertrauen, energetisches Orange für Aktionen.</p>
+      </div>
+      
+      <div class="card">
+        <h3>Typografie</h3>
+        <div style="font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600; color: #0a2463;">
+          Cormorant Garamond
+        </div>
+        <p style="font-family: 'DM Sans', sans-serif; margin-top: 1rem;">
+          DM Sans für Body-Text – leserlich und modern.
+        </p>
+        <p>Fluid Typography für optimale Lesbarkeit auf allen Geräten.</p>
+      </div>
+    </div>
+    
+    <h3>UI Komponenten</h3>
+    <div class="component-demo">
+      <h4>Buttons</h4>
+      <button class="btn btn-primary">Primary Action</button>
+      <button class="btn btn-secondary">Secondary Action</button>
+      <button class="btn btn-outline">Outline Button</button>
+      
+      <h4 style="margin-top: 2rem;">Service Cards</h4>
+      <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+        <div class="service-card">
+          <div class="service-icon">🎯</div>
+          <h4>Promotion</h4>
+          <p>Affiliate Marketing, Branding, Pressearbeit</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">👥</div>
+          <h4>Recruiting</h4>
+          <p>Dienstleister für Kampagnen & Events</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🤝</div>
+          <h4>Sponsoring</h4>
+          <p>Sponsor-Matching für Unternehmen</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <section>
+    <h2>🏗️ Professionelle Infrastruktur</h2>
+    
+    <div class="grid">
+      <div class="card">
+        <h3>GitHub Pages Deployment</h3>
+        <ul class="infrastructure-list">
+          <li>Automatisches CI/CD mit GitHub Actions</li>
+          <li>Kostenloses Hosting mit SSL</li>
+          <li>Automatische Performance-Tests</li>
+          <li>Versionierung & Rollback möglich</li>
+          <li>Team-Zusammenarbeit</li>
+        </ul>
+      </div>
+      
+      <div class="card">
+        <h3>Verzeichnisstruktur</h3>
+        <div class="code-block">
+maku-hanga-homepage/
+├── .github/workflows/
+│   └── deploy.yml          # CI/CD Pipeline
+├── assets/
+│   ├── css/
+│   │   └── design-system.css
+│   ├── js/
+│   └── images/
+├── components/             # Wiederverwendbare Komponenten
+├── index.html             # Hauptseite
+├── flats.html             # Studentenwohnungen
+├── impressum.html
+├── datenschutz.html
+└── README.md</div>
+      </div>
+    </div>
+    
+    <div class="card">
+      <h3>CI/CD Pipeline (GitHub Actions)</h3>
+      <div class="code-block">
+name: Deploy to GitHub Pages
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Deploy
+        uses: actions/deploy-pages@v4
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Lighthouse CI
+        uses: treosh/lighthouse-ci-action@v12
+        with:
+          uploadArtifacts: true</div>
+      <p>Automatisches Deployment bei jedem Push + Performance-Monitoring.</p>
+    </div>
+  </section>
+  
+  <section>
+    <h2>📱 Responsive Layout</h2>
+    
+    <div class="grid">
+      <div class="card">
+        <h3>Desktop (1920×1080)</h3>
+        <div class="screenshot-placeholder">
+          Hero Section + Services Grid + Flats Preview
+        </div>
+        <p>Vollständige Navigation, 3-Spalten Grid, detaillierte Inhalte.</p>
+      </div>
+      
+      <div class="card">
+        <h3>Tablet (768×1024)</h3>
+        <div class="screenshot-placeholder">
+          2-Spalten Grid, optimierte Navigation
+        </div>
+        <p>Adaptive Layout, touch-optimierte Buttons.</p>
+      </div>
+      
+      <div class="card">
+        <h3>Mobile (375×667)</h3>
+        <div class="screenshot-placeholder">
+          Single Column, Hamburger Menu
+        </div>
+        <p>Mobile-first Ansatz, große Touch Targets.</p>
+      </div>
+    </div>
+  </section>
+  
+  <section>
+    <h2>🎯 Seitenstruktur</h2>
+    
+    <div class="grid">
+      <div class="card">
+        <h3>Hauptseite (index.html)</h3>
+        <ol style="padding-left: 1.5rem; margin: 1rem 0;">
+          <li><strong>Hero:</strong> Value Proposition + CTA</li>
+          <li><strong>Services:</strong> 3 Säulen der Agentur</li>
+          <li><strong>Flats Preview:</strong> Verlinkung zu Wohnungen</li>
+          <li><strong>Team:</strong> Persönliche Vorstellung</li>
+          <li><strong>Kontakt:</strong> Mehrere Kontaktoptionen</li>
+        </ol>
+      </div>
+      
+      <div class="card">
+        <h3>Flats Seite (flats.html)</h3>
+        <ol style="padding-left: 1.5rem; margin: 1rem 0;">
+          <li><strong>Übersicht:</strong> Alle Wohnungsdetails</li>
+          <li><strong>Galerie:</strong> Hochwertige Bilder</li>
+          <li><strong>Features:</strong> Ausstattung & Services</li>
+          <li><strong>FAQ:</strong> Häufige Fragen</li>
+          <li><strong>Kontakt:</strong> Spezifisches Formular</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+  
+  <section>
+    <h2>🚀 Nächste Schritte</h2>
+    
+    <div class="grid">
+      <div class="card">
+        <h3>Phase 1: Setup (1-2 Tage)</h3>
+        <ul style="padding-left: 1.5rem; margin: 1rem 0;">
+          <li>GitHub Repository einrichten</li>
+          <li>CI/CD Pipeline aktivieren</li>
+          <li>Design-System implementieren</li>
+          <li>Basis-Layout erstellen</li>
+        </ul>
+      </div>
+      
+      <div class="card">
+        <h3>Phase 2: Content (2-3 Tage)</h3>
+        <ul style="padding-left: 1.5rem; margin: 1rem 0;">
+          <li>Texte finalisieren</li>
+          <li>Bilder optimieren</li>
+          <li>SEO-Metadaten</li>
+          <li>Kontaktformular</li>
+        </ul>
+      </div>
+      
+      <div class="card">
+        <h3>Phase 3: Launch (1 Tag)</h3>
+        <ul style="padding-left: 1.5rem; margin: 1rem 0;">
+          <li>Finale Tests</li>
+          <li>Performance-Optimierung</li>
+          <li>Go-Live auf maku-hanga.com</li>
+          <li>Monitoring einrichten</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  
+  <section style="background: linear-gradient(135deg, #0a2463 0%, #071A47 100%); color: white; padding: 2rem; border-radius: 12px; margin-top: 3rem;">
+    <h2 style="color: white;">📞 Bereit für den Relaunch?</h2>
+    <p style="margin: 1rem 0 1.5rem; opacity: 0.9;">Die Infrastruktur ist vorbereitet. Wir können sofort starten mit:</p>
+    
+    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+      <button class="btn" style="background: white; color: #0a2463;">1. GitHub Repo einrichten</button>
+      <button class="btn" style="background: #ff7b00; color: white;">2. Design anpassen</button>
+      <button class="btn" style="background: transparent; border-color: white; color: white;">3. Content finalisieren</button>
+    </div>
+    
+    <p style="margin-top: 1.5rem; font-size: 0.9rem; opacity: 0.8;">
+      <strong>Domain:</strong> maku-hanga.com → GitHub Pages<br>
+      <strong>Kosten:</strong> €0 (GitHub Pages ist kostenlos)<br>
+      <strong>Zeitrahmen:</strong> 5-7 Tage bis zum Live-Gang
+    </p>
+  </section>
+  
+  <footer style="margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #e2e8f0; text-align: center; color: #4A5568; font-size: 0.9rem;">
+    <p>© 2026 Maku Hanga – Professionelle Website-Infrastruktur</p>
