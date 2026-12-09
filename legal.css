@@ -1,0 +1,28 @@
+@font-face{font-family:"Bricolage Grotesque";src:url("fonts/bricolage-grotesque-latin-wght-normal.woff2") format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Inter";src:url("fonts/inter-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{--ink:#0C0C0C;--coal:#181818;--flame:#E4540C;--orange:#F08400;--amber:#F7A830;--paper:#F4EFE8;--mute:#B1A89C;--line:rgba(244,239,232,.16);
+--f-display:"Bricolage Grotesque",system-ui,sans-serif;--f-body:"Inter",system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--paper);font:400 1.0625rem/1.7 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--amber);text-underline-offset:.2em}
+a:hover{color:var(--paper)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:4px}
+.wrap{width:min(100% - 2*clamp(1.25rem,5vw,3rem),46rem);margin-inline:auto}
+header.top{padding-block:1.5rem;border-bottom:1px solid var(--line)}
+.brand{display:inline-flex;align-items:center;gap:.7rem;font:700 1.25rem var(--f-display);letter-spacing:-.01em;color:var(--paper);text-decoration:none}
+.brand img{width:2rem;height:2rem}
+main{padding-block:clamp(3rem,7vw,5.5rem)}
+h1{font:800 clamp(2.4rem,6vw,3.8rem)/1.05 var(--f-display);letter-spacing:-.03em;margin:0 0 .6rem}
+.lead{color:var(--mute);margin:0 0 3rem}
+h2{font:700 1.35rem/1.25 var(--f-display);letter-spacing:-.01em;margin:2.75rem 0 .6rem}
+p,ul{margin:0 0 1rem}
+ul{padding-left:1.2rem}
+li{margin-bottom:.35rem}
+address{font-style:normal}
+dl{margin:0 0 1rem;display:grid;grid-template-columns:minmax(8rem,14rem) 1fr;gap:.6rem 1.5rem}
+dt{color:var(--mute)}dd{margin:0}
+@media(max-width:560px){dl{grid-template-columns:1fr;gap:0}dd{margin-bottom:.8rem}}
+footer{border-top:1px solid var(--line);padding-block:2rem;color:var(--mute);font-size:.95rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:.75rem 2rem;justify-content:space-between}
+footer a{color:var(--mute)}footer a:hover{color:var(--paper)}
